@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>DeliTrans – administrare</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--tx:#1a2333;--mut:#5d6a80;--pri:#12284c;--red:#b3202a;--bd:#d9dfe8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1624;--card:#172033;--tx:#e6ebf4;--mut:#9aa7bd;--pri:#2a4a85;--bd:#2a3550}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;align-items:center;gap:12px}header b{font-size:18px}header .sp{flex:1}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border-radius:6px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:10px 16px;font:600 15px inherit;cursor:pointer}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{flex:1;min-width:110px}.tabs .on{background:var(--pri);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.msg{margin-top:10px;font-weight:600}.ok{color:#1d7a46}.er{color:var(--red)}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.th button{padding:14px 8px;border-radius:8px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:600 15px inherit;cursor:pointer}.th button.on{border-color:var(--red)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.ph div{position:relative}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:var(--bd)}.ph button{position:absolute;top:6px;right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+.sch td{border:1px solid var(--bd);text-align:center;padding:7px 4px;cursor:pointer;user-select:none}.sch td.fr{background:#e1f0e7;color:#1d6a3d}.sch td.bs{background:#e8ebf0;color:#7d8799}
+.ex{display:grid;grid-template-columns:1fr 110px 44px;gap:8px;margin-bottom:6px}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="lg"><main style="max-width:380px;margin-top:60px"><div class="card"><h2>DeliTrans – administrare</h2><label>Parolă</label><input type="password" id="k" autocomplete="current-password"><p><button class="btn" id="go">Intră</button></p><div class="msg er" id="lm"></div></div></main></div>
+<div id="app" hidden>
+<header><b>DeliTrans</b><span class="sp"></span><button class="btn g" id="out">Ieși</button></header>
+<main>
+<div class="tabs" id="tabs"><button class="btn g on" data-t="pr">Prețuri</button><button class="btn g" data-t="th">Teme</button><button class="btn g" data-t="ph">Poze</button><button class="btn g" data-t="sc">Orar</button><button class="btn g" data-t="or">Comenzi</button></div>
+<section id="t-pr" class="card"><h2>Prețuri și mașină</h2><div class="grid" id="fl"></div><h2 style="margin-top:18px">Servicii în plus</h2><p style="color:var(--mut);margin:0 0 8px">Apar în formular ca bife (ex. „Ambalare”, „Asigurare marfă”). Prețul se adaugă la total.</p><div id="exl"></div><p><button class="btn g" id="exa">+ Adaugă serviciu</button></p><p><button class="btn" id="sv">Salvează</button></p><div class="msg" id="m-pr"></div></section>
+<section id="t-th" class="card" hidden><h2>Temă pentru sărbători</h2><p style="color:var(--mut);margin:0 0 10px">Apasă pe o temă și site-ul se schimbă pentru toți clienții. „Fără temă” revine la aspectul normal.</p><div class="th" id="thb"></div><div class="msg" id="m-th"></div></section>
+<section id="t-ph" class="card" hidden><h2>Poze</h2><label>Descriere scurtă (opțional)</label><input id="cap" maxlength="120"><label>Alege poze</label><input type="file" id="fi" accept="image/*" multiple><div class="msg" id="m-ph"></div><div class="ph" id="phl"></div></section>
+<section id="t-sc" class="card" hidden><h2>Orar mașină</h2><p style="color:var(--mut);margin:0 0 10px">Apasă pe o oră ca să o marchezi ocupată sau liberă.</p><div class="scroll"><table class="sch" id="sct"></table></div><p><button class="btn" id="scs">Salvează orarul</button></p><div class="msg" id="m-sc"></div></section>
+<section id="t-or" class="card" hidden><h2>Comenzi</h2><p><button class="btn g" id="orr">Reîncarcă</button></p><div class="scroll" id="orl"></div></section>
+</main></div>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),URL_=(window.DT||{}).url||'';
+let KEY=sessionStorage.getItem('dtk')||'',CFG={};
+const DEF={rate:12,min:150,load:150,urg:20,free:20,a1:50,a2:35,a3:25,perkg:2,kgt:500,perkg2:1,payload:1430,capL:326,capW:178,capH:194,tow:2000,eur:20.18,usd:18.58};
+const FL=[['rate','Tarif pe km (MDL)'],['min','Tarif minim (MDL)'],['load','Hamali / încărcare (MDL)'],['urg','Urgent (+ %)'],['free','Km gratuiți până la încărcare'],['a1','Drum până la încărcare, următorii 30 km (% din tarif)'],['a2','Drum până la încărcare, următorii 50 km (%)'],['a3','Drum până la încărcare, peste (%)'],['perkg','Preț pe kg (MDL/kg)'],['kgt','Limita de greutate pentru prețul redus (kg)'],['perkg2','Preț pe kg peste limită (MDL/kg)'],['payload','Greutate maximă transportabilă (kg)'],['capL','Lungime utilă (cm)'],['capW','Lățime utilă (cm)'],['capH','Înălțime utilă (cm)'],['tow','Masa maximă remorcabilă (kg), informativ'],['eur','Curs EUR (MDL pentru 1 EUR)'],['usd','Curs USD (MDL pentru 1 USD)']];
+const THEMES=[['','Fără temă (normal)'],['iarna','Iarnă'],['craciun','Crăciun'],['anulnou','Anul Nou'],['martisor','Mărțișor'],['paste','Paște'],['primavara','Primăvară'],['vara','Vară'],['toamna','Toamnă'],['halloween','Halloween']];
+const HRS=[8,9,10,11,12,13,14,15,16,17,18,19];
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+async function api(b){const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:KEY},b))});return r.json()}
+const say=(id,t,ok)=>{const e=$('#'+id);e.textContent=t;e.className='msg '+(ok?'ok':'er')};
+async function loadCfg(){const r=await fetch(URL_+'?a=cfg');CFG=await r.json()}
+async function start(){await loadCfg();$('#lg').hidden=true;$('#app').hidden=false;rPr();rTh();rPh();rSc()}
+$('#go').onclick=async()=>{if(!URL_.startsWith('http')){say('lm','Lipsește adresa serviciului în config.js (vezi README).');return}
+ KEY=$('#k').value;try{const r=await api({a:'check'});if(r.ok){sessionStorage.setItem('dtk',KEY);start()}else say('lm','Parolă greșită.')}catch(e){say('lm','Nu mă pot conecta la serviciu.')}};
+$('#k').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=()=>{sessionStorage.removeItem('dtk');location.reload()};
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));['pr','th','ph','sc','or'].forEach(x=>$('#t-'+x).hidden=x!==t);if(t==='or')loadOrders()};
+// prețuri
+function rPr(){const s=Object.assign({},DEF,CFG.s||{});$('#fl').innerHTML=FL.map(([k,l])=>`<div><label>${l}</label><input data-k="${k}" inputmode="decimal" value="${esc(s[k])}"></div>`).join('');
+ $('#exl').innerHTML='';(CFG.extras||[]).forEach(addEx)}
+function addEx(x){const d=document.createElement('div');d.className='ex';d.innerHTML=`<input placeholder="Denumire" value="${esc(x&&x.n)}"><input placeholder="MDL" inputmode="decimal" value="${esc(x&&x.p)}"><button class="btn g" type="button">✕</button>`;d.querySelector('button').onclick=()=>d.remove();$('#exl').appendChild(d)}
+$('#exa').onclick=()=>addEx();
+$('#sv').onclick=async()=>{const s={};document.querySelectorAll('#fl input').forEach(i=>{const v=parseFloat(i.value.replace(',','.'));if(!isNaN(v))s[i.dataset.k]=v});
+ const extras=[...document.querySelectorAll('#exl .ex')].map(d=>{const i=d.querySelectorAll('input');return{n:i[0].value.trim(),p:parseFloat(i[1].value.replace(',','.'))||0}}).filter(x=>x.n);
+ say('m-pr','Se salvează…',1);try{const r=await api({a:'save',s,extras});if(r.ok){CFG.s=s;CFG.extras=extras;say('m-pr','Salvat. Clienții văd noile prețuri la următoarea deschidere a paginii.',1)}else say('m-pr','Nu s-a salvat ('+(r.error||'eroare')+').')}catch(e){say('m-pr','Nu mă pot conecta la serviciu.')}};
+// teme
+function rTh(){$('#thb').innerHTML=THEMES.map(([id,l])=>`<button data-id="${id}" class="${(CFG.theme||'')===id?'on':''}">${l}</button>`).join('')}
+$('#thb').onclick=async e=>{const id=e.target.dataset.id;if(id===undefined)return;say('m-th','Se salvează…',1);try{const r=await api({a:'save',theme:id});if(r.ok){CFG.theme=id;rTh();say('m-th','Tema a fost schimbată.',1)}else say('m-th','Nu s-a salvat.')}catch(x){say('m-th','Nu mă pot conecta la serviciu.')}};
+// poze
+const phUrl=(p,w)=>p.url||`https://drive.google.com/thumbnail?id=${p.id}&sz=w${w}`;
+function rPh(){$('#phl').innerHTML=(CFG.photos||[]).map(p=>`<div><img src="${phUrl(p,400)}" alt=""><button class="btn r" data-id="${esc(p.id)}">✕</button></div>`).join('')}
+$('#phl').onclick=async e=>{const id=e.target.dataset.id;if(!id||!confirm('Ștergi poza?'))return;const r=await api({a:'delphoto',id});if(r.ok){CFG.photos=(CFG.photos||[]).filter(p=>p.id!==id);rPh()}};
+function shrink(f){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};im.onerror=()=>no(new Error('img'));im.src=u})}
+$('#fi').onchange=async e=>{const fs=[...e.target.files];let n=0;for(const f of fs){say('m-ph',`Se încarcă ${++n} din ${fs.length}…`,1);try{const r=await api({a:'upload',data:await shrink(f),cap:$('#cap').value});if(!r.ok)throw 0}catch(x){say('m-ph','Poza '+n+' nu s-a putut încărca.');return}}
+ await loadCfg();rPh();e.target.value='';say('m-ph','Gata, pozele au fost adăugate.',1)};
+// orar
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let busy={};
+function rSc(){busy=JSON.parse(JSON.stringify(CFG.busy||{}));let h='<tr><th></th>'+HRS.map(x=>`<th>${x}:00</th>`).join('')+'</tr>';
+ for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const k=dk(d),b=busy[k]||[];h+=`<tr><th style="white-space:nowrap;text-align:left">${d.toLocaleDateString('ro',{weekday:'short',day:'numeric',month:'short'})}</th>`+HRS.map(x=>`<td class="${b.includes(x)?'bs':'fr'}" data-k="${k}" data-h="${x}">${b.includes(x)?'–':'✓'}</td>`).join('')+'</tr>'}
+ $('#sct').innerHTML=h}
+$('#sct').onclick=e=>{const c=e.target.closest('td');if(!c)return;const k=c.dataset.k,h=+c.dataset.h,b=busy[k]||[];busy[k]=b.includes(h)?b.filter(x=>x!==h):b.concat(h);const o=busy[k].includes(h);c.className=o?'bs':'fr';c.textContent=o?'–':'✓'};
+$('#scs').onclick=async()=>{const t=dk(new Date()),o={};Object.keys(busy).forEach(k=>{if(k>=t&&busy[k].length)o[k]=busy[k]});say('m-sc','Se salvează…',1);try{const r=await api({a:'save',busy:o});if(r.ok){CFG.busy=o;say('m-sc','Orarul a fost salvat.',1)}else say('m-sc','Nu s-a salvat.')}catch(e){say('m-sc','Nu mă pot conecta la serviciu.')}};
+// comenzi
+const ST=['Nouă','Confirmată','În curs','Finalizată','Anulată'];
+async function loadOrders(){$('#orl').textContent='Se încarcă…';try{const r=await api({a:'orders'});if(!r.ok)throw 0;
+ $('#orl').innerHTML=r.orders.length?`<table><tr><th>Data</th><th>Client</th><th>Traseu</th><th>Preț</th><th>Stare</th></tr>${r.orders.map(o=>`<tr><td>${esc(new Date(o.t).toLocaleString('ro'))}</td><td>${esc(o.name)}<br><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br><small>${esc(o.cargo)}</small></td><td>${esc(o.route)}<br><small>${esc(o.pa)} → ${esc(o.da)}</small><br>${esc(o.km)} km · dorit: ${esc(o.date||'-')}</td><td>${esc(o.price)} MDL</td><td><select data-id="${o.id}">${ST.map(s=>`<option${s===o.st?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'Nu sunt comenzi încă.'}catch(e){$('#orl').textContent='Nu s-au putut încărca comenzile.'}}
+$('#orr').onclick=loadOrders;
+$('#orl').onchange=async e=>{const id=e.target.dataset.id;if(id)await api({a:'status',id:+id,st:e.target.value})};
+if(KEY&&URL_.startsWith('http'))api({a:'check'}).then(r=>{if(r.ok)start()}).catch(()=>{});
+</script></body></html>
